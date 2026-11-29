@@ -1,0 +1,9 @@
+*.db
+*.sqlite
+*.sqlite3
+data/
+*.csv
+__pycache__/
+*.pyc
+.env
+.scan_ok
