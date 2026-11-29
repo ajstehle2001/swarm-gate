@@ -29,19 +29,26 @@ selection bias and wrong annualization inflate Sharpe.
 - null_baseline.py — block-permutation p-values for overlapping returns
 - compare.py — runs both paths on a synthetic series, side by side
 - null_test.py — permutation null on the synthetic candidate
+- leak_check.py — placebo and lagged variants must fail (leak detector)
+- honest_edge.py — overlapping vs non-overlapping Sharpe, net of costs
+- regime_check.py — the edge must hold across sub-periods, not one window
 
 ## Run the demo
 
     pip install -r requirements.txt
     python compare.py
     python null_test.py
+    python leak_check.py
+    python honest_edge.py
+    python regime_check.py
 
 ## Scope
 
 Runs on synthetic data by design — it demonstrates the method, not a tradable
-signal. This public demo implements the proposer/gate (Paths A and B) and the
-block-permutation null. The leak, honest-measure and regime stages are
-described above and applied in private validation work.
+signal. Every stage of the chain runs here on synthetic data: the
+proposer/gate (compare.py), the block-permutation null (null_test.py), and the
+leak, honest-measure and regime checks. The same chain is applied to private
+data in separate, non-public work.
 
 ## License
 
